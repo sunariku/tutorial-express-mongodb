@@ -20,7 +20,14 @@ const EventsSchema = new mongoose.Schema({
   description: String,
 });
 
+const NotificationSchema = new mongoose.Schema({
+  title: String,
+  message: String,
+});
+
 const EventsModel = mongoose.model("Events", EventsSchema);
+
+const NotificationModel = mongoose.model("Notifications", NotificationSchema);
 
 app.get("/", (req, res) => {
   res.status(200).json({ message: "Hello World" });
@@ -44,6 +51,18 @@ app.post("/events", async (req, res) => {
   await event.save();
 
   res.status(200).json({ message: "Data Created" });
+});
+
+app.get("/notifications", async (req, res) => {
+  try {
+    const data = await NotificationModel.find({});
+
+    res.status(200).json(data);
+  } catch (error) {
+    res.status(500).json({ message: "Error" });
+
+    console.log(error);
+  }
 });
 
 app.listen(3000, () => {
